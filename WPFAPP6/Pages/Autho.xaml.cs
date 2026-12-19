@@ -134,6 +134,14 @@ namespace WPFAPP6.Pages
 
         private void btnEnterGuest_Click(object sender, RoutedEventArgs e)
         {
+            TimeSpan now = DateTime.Now.TimeOfDay;
+            if (!ScheduleHelper.IsWithinWorkingHours(now))
+            {
+                LogAttempt(null, "Гость", false, ScheduleHelper.OutOfHoursReason);
+                MessageBox.Show(ScheduleHelper.AccessDeniedMessage);
+                return;
+            }
+
             NavigationService.Navigate(new Client(null, "Гость"));
         }
 
@@ -195,6 +203,14 @@ namespace WPFAPP6.Pages
 
             if (user != null && captchaValid)
             {
+                TimeSpan now = DateTime.Now.TimeOfDay;
+                if (!ScheduleHelper.IsWithinWorkingHours(now))
+                {
+                    LogAttempt(user.id_user, login, false, ScheduleHelper.OutOfHoursReason);
+                    MessageBox.Show(ScheduleHelper.AccessDeniedMessage);
+                    return;
+                }
+
                 failedAttempts = 0;
                 lockoutCycle = 0;
                 hasLockedOnce = false;

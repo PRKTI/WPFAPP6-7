@@ -29,10 +29,17 @@ namespace WPFAPP6
 
         private void btnBack_Click(object sender, RoutedEventArgs e)
         {
-            if (fr_content.CanGoBack)
+            if (fr_content == null)
             {
-                fr_content.GoBack();
+                return;
             }
+
+            while (fr_content.CanGoBack)
+            {
+                fr_content.RemoveBackEntry();
+            }
+
+            fr_content.Navigate(new Autho());
         }
 
         private void frame_Content(object sender, EventArgs e)
